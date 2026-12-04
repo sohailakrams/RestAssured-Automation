@@ -1,4 +1,4 @@
-package automation;
+package tests;
 
 import org.testng.annotations.Test;
 

@@ -1,4 +1,4 @@
-package automation;
+package tests;
 
 import static io.restassured.RestAssured.given;
 
@@ -7,8 +7,9 @@ import org.testng.annotations.Test;
 
 import com.aventstack.extentreports.ExtentTest;
 
+import base.BaseTest;
 import io.restassured.response.Response;
-import utilities.ExtentTestManager;
+import reports.ExtentTestManager;
 
 public class LoginTest extends BaseTest {
 	private static final String LOGIN_ENDPOINT = "/login";
@@ -23,6 +24,7 @@ public class LoginTest extends BaseTest {
 	}
 
 	private void validateResponse(Response response) {
+		// commit
 		Assert.assertEquals(
 				response.getStatusCode(),
 				SUCCESS_STATUS_CODE,

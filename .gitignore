@@ -1,16 +1,23 @@
 # Maven
 target/
 
-# TestNG Reports
+# TestNG
 test-output/
 
 # Eclipse
-.settings/
 .project
 .classpath
+.settings/
+
+# VS Code
+.vscode/
 
 # Logs
 *.log
 
 # Extent Reports Generated Files
 ExtentReports/
+
+# OS Files
+.DS_Store
+Thumbs.db

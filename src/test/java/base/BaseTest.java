@@ -1,4 +1,4 @@
-package automation;
+package base;
 
 import org.testng.annotations.BeforeClass;
 
