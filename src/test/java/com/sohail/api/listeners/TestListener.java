@@ -1,54 +1,104 @@
 package com.sohail.api.listeners;
 
+import java.util.function.Consumer;
+
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
+import org.testng.ISuite;
+import org.testng.ISuiteListener;
+import org.testng.ISuiteResult;
 
 import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
 import com.sohail.api.reporting.ExtentManager;
 import com.sohail.api.reporting.ExtentTestManager;
 
-public class TestListener implements ITestListener {
-	ExtentReports extent = ExtentManager.getInstance();
+public class TestListener implements ITestListener, ISuiteListener {
+	private ExtentReports extent;
 
 	@Override
-	public void onStart(ITestContext context) {
-
-		System.out.println("Execution Started");
+	public void onStart(ISuite suite) {
+		extent = ExtentManager.getInstance();
+		extent.setSystemInfo("Suite", suite.getName());
 	}
 
 	@Override
 	public void onTestStart(ITestResult result) {
-
-		ExtentTestManager.setTest(extent.createTest(result.getMethod().getMethodName()));
+		String className = result.getTestClass().getRealClass().getSimpleName();
+		String description = result.getMethod().getDescription();
+		ExtentTest test = extent.createTest(
+				className + " :: " + result.getMethod().getMethodName(),
+				description == null ? "" : description);
+		test.assignCategory("API Tests", className);
+		test.assignAuthor("QA Automation");
+		test.info("Test class: " + result.getTestClass().getName());
+		test.info("Test suite: " + result.getTestContext().getSuite().getName());
+		ExtentTestManager.setTest(test);
 	}
 
 	@Override
 	public void onTestSuccess(ITestResult result) {
-
-		ExtentTestManager.getTest().log(Status.PASS, "Test Passed");
+		finishTest(Status.PASS, "Test passed.");
 	}
 
 	@Override
 	public void onTestFailure(ITestResult result) {
-
-		ExtentTestManager.getTest().log(Status.FAIL, result.getThrowable());
+		finishTest(Status.FAIL, result.getThrowable());
 	}
 
 	@Override
 	public void onTestSkipped(ITestResult result) {
-
-		ExtentTestManager.getTest().log(Status.SKIP, "Test Skipped");
+		Throwable throwable = result.getThrowable();
+		if (throwable == null) {
+			finishTest(Status.SKIP, "Test skipped.");
+		} else {
+			finishTest(Status.SKIP, throwable);
+		}
 	}
 
 	@Override
-	public void onFinish(ITestContext context) {
-
+	public void onFinish(ISuite suite) {
+		int passed = 0;
+		int failed = 0;
+		int skipped = 0;
+		for (ISuiteResult suiteResult : suite.getResults().values()) {
+			ITestContext context = suiteResult.getTestContext();
+			passed += context.getPassedTests().size();
+			failed += context.getFailedTests().size();
+			skipped += context.getSkippedTests().size();
+		}
+		extent.setSystemInfo("Passed", String.valueOf(passed));
+		extent.setSystemInfo("Failed", String.valueOf(failed));
+		extent.setSystemInfo("Skipped", String.valueOf(skipped));
 		extent.flush();
-		ExtentTestManager.removeTest();
+	}
 
-		System.out.println("Execution Complete");
+	private void finishTest(Status status, String details) {
+		finishTest(test -> test.log(status, details));
+	}
+
+	private void finishTest(Status status, Throwable throwable) {
+		finishTest(test -> {
+			if (throwable == null) {
+				test.log(status, "Test failed without exception details.");
+			} else {
+				test.log(status, throwable);
+			}
+		});
+	}
+
+	private void finishTest(Consumer<ExtentTest> logger) {
+		ExtentTest test = ExtentTestManager.getTest();
+		try {
+			if (test == null) {
+				throw new IllegalStateException("No Extent test is associated with the current TestNG test.");
+			}
+			logger.accept(test);
+		} finally {
+			ExtentTestManager.removeTest();
+		}
 	}
 }

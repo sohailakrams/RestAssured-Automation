@@ -19,7 +19,7 @@ public class LoginTest extends BaseTest {
 	private static final long MAX_RESPONSE_TIME_MS =
 			ConfigReader.getInt("maxResponseTime") * 1000L;
 
-	@Test(description = "Verify that the login endpoint returns a successful response with valid data")
+	@Test(description = "Verify the login endpoint returns a successful response with user data")
 	public void verifyLoginEndpoint() {
 		Response response = given().when().get(LOGIN_ENDPOINT);
 		validateResponse(response);
@@ -49,6 +49,7 @@ public class LoginTest extends BaseTest {
 		extentTest.info("Endpoint: " + LOGIN_ENDPOINT);
 		extentTest.info("Status Code: " + response.getStatusCode());
 		extentTest.info("Response Time: " + response.getTime() + " ms");
-		extentTest.info("Response Body: " + response.asPrettyString());
+		extentTest.info("Content Type: " + response.getContentType());
+		extentTest.info("Response Size: " + response.getBody().asByteArray().length + " bytes");
 	}
 }

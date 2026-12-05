@@ -10,6 +10,7 @@
 
         <classes>
             <class name="com.sohail.api.tests.auth.LoginTest"/>
+            <class name="com.sohail.api.tests.users.UserTest"/>
         </classes>
 
     </test>
