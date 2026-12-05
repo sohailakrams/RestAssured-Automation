@@ -1,4 +1,4 @@
-package tests;
+package tests.users;
 
 import org.testng.annotations.Test;
 

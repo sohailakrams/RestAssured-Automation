@@ -1,4 +1,4 @@
-package tests;
+package tests.auth;
 
 import static io.restassured.RestAssured.given;
 
