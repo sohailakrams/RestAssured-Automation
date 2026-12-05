@@ -9,7 +9,7 @@
     <test name="API Test">
 
         <classes>
-            <class name="tests.LoginTest"/>
+            <class name="tests.auth.LoginTest"/>
         </classes>
 
     </test>

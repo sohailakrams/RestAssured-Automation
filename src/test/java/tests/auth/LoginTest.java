@@ -8,13 +8,16 @@ import org.testng.annotations.Test;
 import com.aventstack.extentreports.ExtentTest;
 
 import base.BaseTest;
+import config.ConfigReader;
+import constants.EndPoints;
 import io.restassured.response.Response;
 import reports.ExtentTestManager;
 
 public class LoginTest extends BaseTest {
-	private static final String LOGIN_ENDPOINT = "/login";
+	private static final String LOGIN_ENDPOINT = EndPoints.LOGIN;
 	private static final int SUCCESS_STATUS_CODE = 200;
-	private static final long MAX_RESPONSE_TIME_MS = 5000L;
+	private static final long MAX_RESPONSE_TIME_MS =
+			ConfigReader.getInt("maxResponseTime") * 1000L;
 
 	@Test(description = "Verify that the login endpoint returns a successful response with valid data")
 	public void verifyLoginEndpoint() {
@@ -31,7 +34,7 @@ public class LoginTest extends BaseTest {
 				"Unexpected status code");
 		Assert.assertTrue(
 				response.getTime() <= MAX_RESPONSE_TIME_MS,
-				"Response time exceeded 5 seconds");
+				"Response time exceeded " + (MAX_RESPONSE_TIME_MS / 1000L) + " seconds");
 		Assert.assertNotNull(
 				response.jsonPath().getString("[0].email"),
 				"Email should not be null");
