@@ -3,13 +3,13 @@
 <suite name="AutomationSuite">
 
     <listeners>
-        <listener class-name="listeners.TestListener"/>
+        <listener class-name="com.sohail.api.listeners.TestListener"/>
     </listeners>
 
     <test name="API Test">
 
         <classes>
-            <class name="tests.auth.LoginTest"/>
+            <class name="com.sohail.api.tests.auth.LoginTest"/>
         </classes>
 
     </test>

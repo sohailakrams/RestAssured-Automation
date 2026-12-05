@@ -1,4 +1,4 @@
-package reports;
+package com.sohail.api.reporting;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
@@ -10,7 +10,7 @@ public class ExtentManager {
 
 		if (extent == null) {
 
-			String reportPath = System.getProperty("user.dir") + "/reports/AutomationReport.html";
+			String reportPath = System.getProperty("user.dir") + "/target/AutomationReport.html";
 
 			ExtentSparkReporter spark = new ExtentSparkReporter(reportPath);
 

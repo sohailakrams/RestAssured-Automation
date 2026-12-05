@@ -1,4 +1,4 @@
-package config;
+package com.sohail.api.config;
 
 import java.io.IOException;
 import java.io.InputStream;

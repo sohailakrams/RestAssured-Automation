@@ -1,9 +1,9 @@
-package base;
+package com.sohail.api.core;
 
 import org.testng.annotations.BeforeClass;
 
 import io.restassured.RestAssured;
-import config.ConfigReader;
+import com.sohail.api.config.ConfigReader;
 public class BaseTest {
 	@BeforeClass
 	public void setup() {

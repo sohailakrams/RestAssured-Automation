@@ -1,4 +1,4 @@
-package listeners;
+package com.sohail.api.listeners;
 
 import org.testng.ITestContext;
 import org.testng.ITestListener;
@@ -7,8 +7,8 @@ import org.testng.ITestResult;
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.Status;
 
-import reports.ExtentManager;
-import reports.ExtentTestManager;
+import com.sohail.api.reporting.ExtentManager;
+import com.sohail.api.reporting.ExtentTestManager;
 
 public class TestListener implements ITestListener {
 	ExtentReports extent = ExtentManager.getInstance();

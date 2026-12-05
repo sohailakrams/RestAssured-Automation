@@ -1,4 +1,4 @@
-package tests.auth;
+package com.sohail.api.tests.auth;
 
 import static io.restassured.RestAssured.given;
 
@@ -7,11 +7,11 @@ import org.testng.annotations.Test;
 
 import com.aventstack.extentreports.ExtentTest;
 
-import base.BaseTest;
-import config.ConfigReader;
-import constants.EndPoints;
+import com.sohail.api.core.BaseTest;
+import com.sohail.api.config.ConfigReader;
+import com.sohail.api.constants.EndPoints;
 import io.restassured.response.Response;
-import reports.ExtentTestManager;
+import com.sohail.api.reporting.ExtentTestManager;
 
 public class LoginTest extends BaseTest {
 	private static final String LOGIN_ENDPOINT = EndPoints.LOGIN;

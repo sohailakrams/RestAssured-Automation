@@ -4,7 +4,6 @@ target/
 # TestNG
 target/
 test-output/
-reports/
 
 # Eclipse
 .project
@@ -18,7 +17,7 @@ reports/
 *.log
 
 # Extent Reports Generated Files
-ExtentReports/
+
 
 # OS Files
 .DS_Store

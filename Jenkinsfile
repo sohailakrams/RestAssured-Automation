@@ -10,7 +10,6 @@ pipeline {
         stage('Build and Test') {
             steps {
                 bat 'java -version'
-                bat 'if exist reports\\AutomationReport.html del /q reports\\AutomationReport.html'
                 bat 'mvn clean test'
             }
         }
@@ -19,7 +18,7 @@ pipeline {
 
     post {
         always {
-            archiveArtifacts artifacts: 'reports/AutomationReport.html', fingerprint: true
+            archiveArtifacts artifacts: 'target/AutomationReport.html', fingerprint: true
         }
     }
 }

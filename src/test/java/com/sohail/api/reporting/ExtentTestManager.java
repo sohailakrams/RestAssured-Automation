@@ -1,4 +1,4 @@
-package reports;
+package com.sohail.api.reporting;
 
 import com.aventstack.extentreports.ExtentTest;
 

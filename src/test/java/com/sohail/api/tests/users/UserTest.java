@@ -1,4 +1,4 @@
-package tests.users;
+package com.sohail.api.tests.users;
 
 import org.testng.annotations.Test;
 
