@@ -31,6 +31,7 @@ pipeline {
 
     post {
         always {
+            archiveArtifacts artifacts: 'target/AutomationReport.html'
             junit 'target/surefire-reports/*.xml'
         }
     }

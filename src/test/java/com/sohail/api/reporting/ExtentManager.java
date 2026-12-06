@@ -16,7 +16,8 @@ public class ExtentManager {
 			ExtentSparkReporter spark = new ExtentSparkReporter(reportPath.toString());
 			spark.config().setDocumentTitle("REST Assured API Test Report");
 			spark.config().setReportName("API Automation Results");
-			spark.config().setTheme(Theme.STANDARD);
+			//spark.config().setTheme(Theme.STANDARD);
+			spark.config().setTheme(Theme.DARK);
 			spark.config().setTimeStampFormat("MMM dd, yyyy hh:mm:ss a");
 
 			extent = new ExtentReports();
