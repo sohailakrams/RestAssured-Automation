@@ -18,6 +18,7 @@ public class ExtentManager {
 			spark.config().setReportName("API Automation Results");
 			//spark.config().setTheme(Theme.STANDARD);
 			spark.config().setTheme(Theme.DARK);
+			spark.config().setOfflineMode(true);
 			spark.config().setTimeStampFormat("MMM dd, yyyy hh:mm:ss a");
 
 			extent = new ExtentReports();
