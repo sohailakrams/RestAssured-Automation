@@ -1,24 +1,37 @@
 pipeline {
+
     agent any
 
     tools {
-        jdk 'JDK 25'
+        maven 'Maven'
+        jdk 'JDK21'
     }
 
     stages {
 
-        stage('Build and Test') {
+        stage('Build & Test') {
             steps {
-                bat 'java -version'
                 bat 'mvn clean test'
             }
         }
 
+        stage('Publish Extent Report') {
+            steps {
+                publishHTML([
+                    allowMissing: false,
+                    alwaysLinkToLastBuild: true,
+                    keepAll: true,
+                    reportDir: 'target',
+                    reportFiles: 'AutomationReport.html',
+                    reportName: 'Extent Report'
+                ])
+            }
+        }
     }
 
     post {
         always {
-            archiveArtifacts artifacts: 'target/AutomationReport.html', fingerprint: true
+            junit 'target/surefire-reports/*.xml'
         }
     }
 }
