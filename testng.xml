@@ -1,18 +1,18 @@
-<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd"> 
-
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="AutomationSuite">
-
     <listeners>
         <listener class-name="com.sohail.api.listeners.TestListener"/>
     </listeners>
-
     <test name="API Test">
-
         <classes>
-            <class name="com.sohail.api.tests.auth.LoginTest"/>
-            <class name="com.sohail.api.tests.users.UserTest"/>
+            <class name="com.sohail.api.tests.auth.LoginSessionApiTest"/>
+            <class name="com.sohail.api.tests.auth.LoginSessionCrudFlowTest"/>
         </classes>
-
     </test>
-
+    <test name="Framework Unit Tests">
+        <classes>
+            <class name="com.sohail.api.utils.ScreenshotUtilsTest"/>
+            <class name="com.sohail.api.utils.ApiTestHelperTest"/>
+        </classes>
+    </test>
 </suite>

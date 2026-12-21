@@ -15,6 +15,8 @@ import com.aventstack.extentreports.Status;
 
 import com.sohail.api.reporting.ExtentManager;
 import com.sohail.api.reporting.ExtentTestManager;
+import com.sohail.api.utils.ApiTestHelper;
+import com.sohail.api.utils.ScreenshotUtils;
 
 public class TestListener implements ITestListener, ISuiteListener {
 	private ExtentReports extent;
@@ -46,7 +48,17 @@ public class TestListener implements ITestListener, ISuiteListener {
 
 	@Override
 	public void onTestFailure(ITestResult result) {
-		finishTest(Status.FAIL, result.getThrowable());
+		Throwable throwable = result.getThrowable();
+		String testName = buildTestIdentifier(result);
+		finishTest(test -> {
+			if (throwable == null) {
+				test.log(Status.FAIL, "Test failed without exception details.");
+			} else {
+				test.log(Status.FAIL, throwable);
+			}
+			ApiTestHelper.attachFailureApiEvidence(test);
+			ScreenshotUtils.attachFailureScreenshot(test, testName);
+		});
 	}
 
 	@Override
@@ -90,6 +102,12 @@ public class TestListener implements ITestListener, ISuiteListener {
 		});
 	}
 
+	private String buildTestIdentifier(ITestResult result) {
+		String className = result.getTestClass().getRealClass().getSimpleName();
+		String methodName = result.getMethod().getMethodName();
+		return className + "_" + methodName;
+	}
+
 	private void finishTest(Consumer<ExtentTest> logger) {
 		ExtentTest test = ExtentTestManager.getTest();
 		try {
@@ -98,6 +116,7 @@ public class TestListener implements ITestListener, ISuiteListener {
 			}
 			logger.accept(test);
 		} finally {
+			ApiTestHelper.clearContext();
 			ExtentTestManager.removeTest();
 		}
 	}

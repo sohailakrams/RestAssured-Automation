@@ -8,7 +8,7 @@ import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.aventstack.extentreports.reporter.configuration.Theme;
 
 public class ExtentManager {
-	private static volatile ExtentReports extent;
+	private static ExtentReports extent;
 
 	public static synchronized ExtentReports getInstance() {
 		if (extent == null) {
@@ -16,7 +16,6 @@ public class ExtentManager {
 			ExtentSparkReporter spark = new ExtentSparkReporter(reportPath.toString());
 			spark.config().setDocumentTitle("REST Assured API Test Report");
 			spark.config().setReportName("API Automation Results");
-			//spark.config().setTheme(Theme.STANDARD);
 			spark.config().setTheme(Theme.DARK);
 			spark.config().setOfflineMode(true);
 			spark.config().setTimeStampFormat("MMM dd, yyyy hh:mm:ss a");
