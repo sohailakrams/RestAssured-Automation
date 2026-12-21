@@ -1,0 +1,403 @@
+{
+  "info": {
+    "_postman_id": "804139d2-c6da-48e8-979d-125446921a15",
+    "name": "ShopSmart Authentication API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "471478"
+  },
+  "item": [
+    {
+      "name": "Login Session CRUD Flow",
+      "item": [
+        {
+          "name": "01_Create_Login_Session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status Code is 201\", () => {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Record Created\", () => {",
+                  "    pm.expect(response.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test(\"Email Saved\", () => {",
+                  "    pm.expect(response.email)",
+                  "      .to.eql(\"newuser@shopsmart.com\");",
+                  "});",
+                  "pm.environment.set(",
+                  "    \"loginId\",",
+                  "    response.id",
+                  ");",
+                  "",
+                  "console.log(",
+                  "    \"Created Login ID:\",",
+                  "    response.id",
+                  ");",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"newuser@shopsmart.com\",\r\n  \"authToken\": \"token123\",\r\n  \"sessionStatus\": \"ACTIVE\",\r\n  \"role\": \"CUSTOMER\",\r\n  \"tokenType\": \"Bearer\",\r\n  \"expiresIn\": 3600,\r\n  \"issuedAt\": \"2026-11-13T10:00:00Z\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{resource}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{resource}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02_Get_Login_Session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status Code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const response = pm.response.json();",
+                  "console.log(\"==== REQUEST INFO ====\");",
+                  "console.log(\"Environment: \" + pm.environment.get(\"environment\"));",
+                  "console.log(\"Response: \", pm.response.json());",
+                  "pm.test(\"Email Exists\", function () {",
+                  "    pm.expect(response.email).to.not.be.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"Token Type is Bearer\", function () {",
+                  "    pm.expect(response.tokenType).to.eql(\"Bearer\");",
+                  "});",
+                  "",
+                  "pm.test(\"Session Active\", function () {",
+                  "    pm.expect(response.sessionStatus).to.eql(\"ACTIVE\");",
+                  "});",
+                  "",
+                  "pm.test(\"Role is CUSTOMER\", function () {",
+                  "    pm.expect(response.role).to.eql(\"CUSTOMER\");",
+                  "});",
+                  "",
+                  "pm.test(\"User ID Exists\", function () {",
+                  "    pm.expect(response.id).to.not.be.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"Response Time Under 2000ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{resource}}/{{loginId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{resource}}",
+                "{{loginId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03_Update_Login_Session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status Code is 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let response;",
+                  "try {",
+                  "    response = pm.response.json();",
+                  "} catch (e) {",
+                  "    response = null;",
+                  "}",
+                  "",
+                  "pm.test(\"Response is valid JSON\", () => {",
+                  "    pm.expect(response, \"Response body is not valid JSON\").to.be.an(\"object\");",
+                  "});",
+                  "",
+                  "pm.test(\"Session Status Updated\", () => {",
+                  "    pm.expect(response && response.sessionStatus)",
+                  "      .to.eql(\"ACTIVE\");",
+                  "});",
+                  "",
+                  "pm.test(\"ID Exists\", () => {",
+                  "    pm.expect(response && response.id).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"newuser@shopsmart.com\",\r\n  \"authToken\": \"updatedToken126\",\r\n  \"sessionStatus\": \"ACTIVE\",\r\n  \"role\": \"SUPPORT_AGENT\",\r\n  \"tokenType\": \"Bearer\",\r\n  \"expiresIn\": 7200,\r\n  \"issuedAt\": \"2026-11-13T10:00:00Z\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{resource}}/{{loginId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{resource}}",
+                "{{loginId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04_Verify_Updated_Session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status Code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const response = pm.response.json();",
+                  "console.log(\"==== REQUEST INFO ====\");",
+                  "console.log(\"Environment: \" + pm.environment.get(\"environment\"));",
+                  "console.log(\"Response: \", pm.response.json());",
+                  "pm.test(\"Email Exists\", function () {",
+                  "    pm.expect(response.email).to.not.be.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"Token Type is Bearer\", function () {",
+                  "    pm.expect(response.tokenType).to.eql(\"Bearer\");",
+                  "});",
+                  "",
+                  "pm.test(\"Session Active\", function () {",
+                  "    pm.expect(response.sessionStatus).to.eql(\"ACTIVE\");",
+                  "});",
+                  "",
+                  "pm.test(\"Role is SUPPORT_AGENT\", function () {",
+                  "    pm.expect(response.role).to.eql(\"SUPPORT_AGENT\");",
+                  "});",
+                  "",
+                  "pm.test(\"User ID Exists\", function () {",
+                  "    pm.expect(response.id).to.eql(\"12\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response Time Under 2000ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "pm.test(\"Auth Token Exists\", function () {",
+                  "    pm.expect(response.authToken).to.be.a('string').and.not.be.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"Expires In is a number\", function () {",
+                  "    pm.expect(response.expiresIn).to.be.a('number');",
+                  "});",
+                  "",
+                  "pm.test(\"Issued At is a valid ISO date string\", function () {",
+                  "    const date = new Date(response.issuedAt);",
+                  "    pm.expect(date.getTime()).to.not.be.NaN;",
+                  "    // Check if the date is valid by comparing the date string",
+                  "    pm.expect(response.issuedAt).to.match(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{resource}}/{{loginId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{resource}}",
+                "{{loginId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05_Delete_Login_Session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status Code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response body contains session details\", function () {",
+                  "    pm.response.to.be.json;",
+                  "    pm.expect(pm.response.json()).to.have.property(\"sessionStatus\", \"ACTIVE\");",
+                  "    pm.expect(pm.response.json()).to.have.property(\"email\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{resource}}/{{loginId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{resource}}",
+                "{{loginId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06_Verify_Deleted_Session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status Code is 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test(\"Deleted resource is unavailable\", function () {",
+                  "    pm.expect(pm.response.code).to.eql(404);",
+                  "});",
+                  "",
+                  "pm.test(\"Response Time Under 2000ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{resource}}/{{loginId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{resource}}",
+                "{{loginId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Login Session List APIs",
+      "item": [
+        {
+          "name": "01_Get_Login_Sessions",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status Code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const response = pm.response.json();",
+                  "console.log(\"==== REQUEST INFO ====\");",
+                  "console.log(\"Environment: \" + pm.environment.get(\"environment\"));",
+                  "console.log(\"Response: \", pm.response.json());",
+                  "pm.test(\"Response Contains Records\", function () {",
+                  "    pm.expect(response.length).to.be.above(0);",
+                  "});",
+                  "",
+                  "pm.test(\"Email Exists\", function () {",
+                  "    pm.expect(response[0].email).to.not.be.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"Token Type is Bearer\", function () {",
+                  "    pm.expect(response[0].tokenType).to.eql(\"Bearer\");",
+                  "});",
+                  "",
+                  "pm.test(\"Session Active\", function () {",
+                  "    pm.expect(response[0].sessionStatus).to.eql(\"ACTIVE\");",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{resource}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{resource}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "resource",
+      "value": "login"
+    }
+  ]
+}
