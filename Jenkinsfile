@@ -23,16 +23,19 @@ pipeline {
     post {
         always {
             publishHTML(target: [
-                allowMissing         : true,
-                alwaysLinkToLastBuild: true,
-                keepAll              : true,
-                reportDir            : 'target',
-                reportFiles          : 'AutomationReport.html',
-                reportName           : 'Extent Report'
-            ])
+    allowMissing         : false,
+    alwaysLinkToLastBuild: true,
+    keepAll              : true,
+    reportDir            : 'reports/restassured',
+    reportFiles          : 'AutomationReport.html',
+    reportName           : 'Extent Report'
+])
 
-            archiveArtifacts artifacts: 'target/AutomationReport.html', allowEmptyArchive: true
-            junit allowEmptyResults: true, testResults: 'target/surefire-reports/*.xml'
+archiveArtifacts artifacts: 'reports/restassured/**',
+                 allowEmptyArchive: false
+
+junit allowEmptyResults: true,
+      testResults: 'target/surefire-reports/*.xml'
         }
 
         // SUCCESS: Stakeholders & Managers ONLY
