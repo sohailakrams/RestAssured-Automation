@@ -1,5 +1,6 @@
 package com.sohail.api.reporting;
-
+import java.nio.file.Files;
+import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
@@ -12,7 +13,21 @@ public class ExtentManager {
 
 	public static synchronized ExtentReports getInstance() {
 		if (extent == null) {
-			Path reportPath = Paths.get(System.getProperty("user.dir"), "target", "AutomationReport.html");
+			// Path reportPath = Paths.get(System.getProperty("user.dir"), "target", "AutomationReport.html");
+			Path reportPath = Paths.get(
+    System.getProperty("user.dir"),
+    "reports",
+    "restassured",
+    "AutomationReport.html"
+);
+
+try {
+    Files.createDirectories(reportPath.getParent());
+} catch (IOException e) {
+    throw new IllegalStateException(
+        "Unable to create Extent Report directory: " + reportPath.getParent(), e
+    );
+}
 			ExtentSparkReporter spark = new ExtentSparkReporter(reportPath.toString());
 			spark.config().setDocumentTitle("REST Assured API Test Report");
 			spark.config().setReportName("API Automation Results");
