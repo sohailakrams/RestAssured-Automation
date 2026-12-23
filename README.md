@@ -34,6 +34,9 @@ used to simulate authentication-session CRUD operations.
 | Newman Report | Postman collection execution evidence | [View Live Report](https://sohailakrams.github.io/RestAssured-Automation/reports/newman/ShopSmart-PROD.html) |
 | TestNG Report | Java test execution results | [View Live Report](https://sohailakrams.github.io/RestAssured-Automation/reports/testng/TestNG-Report.html) |
 
+> [!TIP]
+> **Opening Reports:** To keep this README open, use **Ctrl + Click** (Windows) or **right-click → Open link in new tab**.
+
 ### Quality Assessment
 
 Quality Assessment: All nine documented REST Assured tests passed, covering authentication-session CRUD workflows and framework utility tests. Detailed test coverage, limitations, risks, and QA recommendations are available in the Executive Summary.
