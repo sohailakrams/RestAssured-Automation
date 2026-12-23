@@ -188,17 +188,23 @@ The ShopSmart automation workflow includes:
 
 [View Detailed REST Assured Extent Report](../restassured/AutomationReport.html)
 
+[View Online REST Assured Extent Report](https://sohailakrams.github.io/RestAssured-Automation/reports/restassured/AutomationReport.html)[View 
+
 ### Newman Execution Reports
 
 Newman execution reports are maintained in:
 
 [View Newman API Execution Report](../newman/ShopSmart-PROD.html)
 
+[View Online Newman Execution Report](https://sohailakrams.github.io/RestAssured-Automation/reports/newman/ShopSmart-PROD.html)
+
 ### TestNG / Maven Test Results
 
 Detailed Maven test execution results are maintained in:
 
 [View TestNG Execution Report](../../test-output/emailable-report.html)
+
+[View Online TestNG Execution Report](https://sohailakrams.github.io/RestAssured-Automation/reports/testng/TestNG-Report.html)
 
 ---
 
