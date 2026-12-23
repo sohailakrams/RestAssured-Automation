@@ -1,5 +1,47 @@
-# RestAssured API Automation Framework
+# ShopSmart API Test Automation Framework
 
+**Java REST Assured | TestNG | Postman/Newman | Extent Reports | Jenkins CI/CD**
+
+ShopSmart is an API test automation portfolio project demonstrating
+functional API validation, CRUD workflow testing, automated execution,
+reporting, and CI/CD integration using REST Assured, TestNG,
+Postman/Newman, Extent Reports, and Jenkins.
+
+**Test Environment:** MockAPI.io-hosted LoginSession resource
+used to simulate authentication-session CRUD operations.
+
+### Latest Documented Execution
+
+**Execution Date:** December 22, 2026
+
+**REST Assured / TestNG**
+- Tests Executed: 9
+- Passed: 9
+- Failed: 0
+- Pass Rate: 100%
+
+**Postman / Newman**
+- API Requests Executed: 7
+- Assertions Executed: 34
+- Failed Assertions: 0
+
+### Live Reporting Dashboard
+
+| Report | Purpose | Access |
+|--------|---------|--------|
+| Executive Summary | Quality assessment and test results | <a href="reports/execution-summary/ExecutiveSummary.md"> View Executive Summary </a> |
+| REST Assured Extent Report | Detailed API automation evidence | [View Live Report](https://sohailakrams.github.io/RestAssured-Automation/reports/restassured/AutomationReport.html) |
+| Newman Report | Postman collection execution evidence | [View Live Report](https://sohailakrams.github.io/RestAssured-Automation/reports/newman/ShopSmart-PROD.html) |
+| TestNG Report | Java test execution results | [View Live Report](https://sohailakrams.github.io/RestAssured-Automation/reports/testng/TestNG-Report.html) |
+
+### Quality Assessment
+
+Quality Assessment: All nine documented REST Assured tests passed, covering authentication-session CRUD workflows and framework utility tests. Detailed test coverage, limitations, risks, and QA recommendations are available in the Executive Summary.
+
+Note: Successful automation execution does not independently establish production release readiness.
+
+## Framework Architecture & Capabilities
+ 
 A modular **Java 21 + Maven + TestNG + REST Assured** test automation framework featuring typed Jackson POJO models, centralized response/SLA validation, offline-ready **Extent Spark HTML Reports**, thread-safe failure screenshot support, and a **Jenkins CI/CD** pipeline.
 
 ---
@@ -18,7 +60,7 @@ A modular **Java 21 + Maven + TestNG + REST Assured** test automation framework 
 
 ---
 
-## Project Structure
+### Project Structure
 
 ```text
 src/test/
@@ -39,7 +81,7 @@ See [docs/framework-structure.md](docs/framework-structure.md) and [docs/api-sce
 
 ---
 
-## Running Tests
+### Running Tests
 
 Run the full configured TestNG suite ([testng.xml](testng.xml)):
 
