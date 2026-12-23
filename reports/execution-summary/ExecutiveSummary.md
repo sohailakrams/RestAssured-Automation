@@ -188,7 +188,7 @@ The ShopSmart automation workflow includes:
 
 [View Detailed REST Assured Extent Report](../restassured/AutomationReport.html)
 
-[View Online REST Assured Extent Report](https://sohailakrams.github.io/RestAssured-Automation/reports/restassured/AutomationReport.html)[View 
+[View Online REST Assured Extent Report](https://sohailakrams.github.io/RestAssured-Automation/reports/restassured/AutomationReport.html)
 
 ### Newman Execution Reports
 
