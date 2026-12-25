@@ -47,6 +47,21 @@ Note: Successful automation execution does not independently establish productio
  
 A modular **Java 21 + Maven + TestNG + REST Assured** test automation framework featuring typed Jackson POJO models, centralized response/SLA validation, offline-ready **Extent Spark HTML Reports**, thread-safe failure screenshot support, and a **Jenkins CI/CD** pipeline.
 
+## Test Coverage Summary
+
+The automation framework demonstrates functional API
+testing, CRUD workflow validation, response assertions,
+and repeatable test execution.
+
+| Test Category | Coverage |
+|---|---|
+| Positive API Testing | Valid requests and successful responses |
+| Negative API Testing | Invalid inputs and error responses |
+| CRUD Operations | Create, Read, Update, Delete |
+| HTTP Status Validation | Expected success and error codes |
+| Response Validation | JSON structure and field assertions |
+| Regression Testing | Repeatable automated test execution |
+
 ---
 
 ## Tech Stack
