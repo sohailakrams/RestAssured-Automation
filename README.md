@@ -1,6 +1,6 @@
 # ShopSmart API Test Automation Framework
 
-**Java REST Assured | TestNG | Postman/Newman | Extent Reports | Jenkins CI/CD**
+Java | REST Assured | TestNG | Maven | Postman/Newman | Extent Reports | Jenkins CI/CD
 
 ShopSmart is an API test automation portfolio project demonstrating
 functional API validation, CRUD workflow testing, automated execution,
