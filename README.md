@@ -58,7 +58,7 @@ Note: Successful automation execution does not independently establish productio
 
 ## Framework Architecture & Capabilities
  
-A modular **Java 21 + Maven + TestNG + REST Assured** test automation framework featuring typed Jackson POJO models, centralized response/SLA validation, offline-ready **Extent Spark HTML Reports**, thread-safe failure screenshot support, and a **Jenkins CI/CD** pipeline.
+A modular **Java 21 + Maven + TestNG + REST Assured**  test automation framework featuring typed Jackson POJO models, centralized response/SLA validation, offline-ready **Extent Spark HTML Reports**, thread-safe failure screenshot support, and a **Jenkins CI/CD** pipeline.
 
 ## Test Coverage Summary
 
