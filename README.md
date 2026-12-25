@@ -10,6 +10,19 @@ Postman/Newman, Extent Reports, and Jenkins.
 **Test Environment:** MockAPI.io-hosted LoginSession resource
 used to simulate authentication-session CRUD operations.
 
+## Framework Architecture
+
+The framework follows a modular structure to separate
+test scenarios, reusable components, reporting, and
+execution configurations.
+
+- **Tests:** API test scenarios and validations
+- **Models:** Request and response data structures
+- **Utils:** Reusable API helpers and utilities
+- **Listeners:** TestNG execution event handling
+- **Reporting:** Extent Reports integration
+- **Postman:** Collection-based API testing
+- **Jenkins:** Automated execution and CI/CD
 ### Latest Documented Execution
 
 **Execution Date:** December 22, 2026
