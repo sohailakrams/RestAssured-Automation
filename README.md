@@ -10,6 +10,12 @@ Postman/Newman, Extent Reports, and Jenkins.
 **Test Environment:** MockAPI.io-hosted LoginSession resource
 used to simulate authentication-session CRUD operations.
 
+### Quick Access
+- 🌐 https://sohailakrams.github.io/RestAssured-Automation/
+- 📊 | REST Assured Extent Report | Detailed API automation evidence | [View Live Report](https://sohailakrams.github.io/RestAssured-Automation/reports/restassured/AutomationReport.html) |
+- 📊 YOUR_EXISTING_REPORT_URL
+- 📊 YOUR_EXISTING_REPORT_URL
+- 
 ## Framework Architecture
 
 The framework follows a modular structure to separate
