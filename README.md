@@ -15,6 +15,7 @@ used to simulate authentication-session CRUD operations.
 - 📊 | REST Assured Extent Report | Detailed API automation evidence | [View Live Report](https://sohailakrams.github.io/RestAssured-Automation/reports/restassured/AutomationReport.html) |
 - 📊 | Newman Report | Postman collection execution evidence | [View Live Report](https://sohailakrams.github.io/RestAssured-Automation/reports/newman/ShopSmart-PROD.html) |
 - 📊 | TestNG Report | Java test execution results | [View Live Report](https://sohailakrams.github.io/RestAssured-Automation/reports/testng/TestNG-Report.html) |
+  
   > [!TIP]
 > **Opening Reports:** To keep this README open, use **Ctrl + Click** (Windows) or **right-click → Open link in new tab**.
 ## Framework Architecture
