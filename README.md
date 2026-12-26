@@ -57,7 +57,7 @@ See [docs/framework-structure.md](docs/framework-structure.md) and [docs/api-sce
 
 ## Visual Preview
 
-<!-- Add 2 crisp screenshots under docs/images/ and uncomment the lines below -->
+<!-- Add 2 crisp screenshots under docs/images/ uncomment the lines below -->
 
 | Extent Spark Executive Dashboard | Automated Failure Request/Response Evidence |
 |---|---|
