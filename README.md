@@ -35,16 +35,7 @@ A modular, enterprise-pattern API test automation framework demonstrating end-to
 
 The framework enforces clean separation across configuration, endpoint constants, typed Jackson POJOs, execution listeners, reporting, and test suites so coverage scales with minimal maintenance.
 
-```mermaid
-flowchart LR
-    A["Jenkins Declarative Pipeline"] --> B["Maven Surefire / TestNG"]
-    B --> C["ConfigReader<br/>config.properties + -D overrides"]
-    B --> D["REST Assured Suites<br/>BaseTest + Typed POJOs"]
-    D --> E["MockAPI.io<br/>LoginSession API"]
-    D --> F["TestListener<br/>ISuiteListener + ITestListener"]
-    F --> G["Extent Spark HTML Report<br/>Request/Response Evidence"]
-    A --> H["Artifact Archiving<br/>Role-Based Email Alerts"]
-```
+assets/architecture.svg
 
 * **Dual-Layer API Strategy (Postman/Newman + REST Assured):** Postman and Newman provide rapid exploratory validation and lightweight collection checks (7 requests / 34 assertions), while Java 21 + REST Assured provides strongly typed Jackson POJO serialization, reusable `RequestSpecification` setup, and CI-grade extensibility.
 * **Zero-Edit Environment Switching:** `ConfigReader` loads defaults from `config.properties` and accepts Maven `-D` CLI overrides (`baseUrl`, `environment`, `timeout`, `maxResponseTime`) for multi-environment CI execution without modifying tracked files.
