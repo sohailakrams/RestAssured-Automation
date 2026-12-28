@@ -35,7 +35,7 @@ A modular, enterprise-pattern API test automation framework demonstrating end-to
 
 The framework enforces clean separation across configuration, endpoint constants, typed Jackson POJOs, execution listeners, reporting, and test suites so coverage scales with minimal maintenance.
 
-assets/architecture.svg
+![ShopSmart API Automation Framework Architecture](assets/architecture.svg)
 
 * **Dual-Layer API Strategy (Postman/Newman + REST Assured):** Postman and Newman provide rapid exploratory validation and lightweight collection checks (7 requests / 34 assertions), while Java 21 + REST Assured provides strongly typed Jackson POJO serialization, reusable `RequestSpecification` setup, and CI-grade extensibility.
 * **Zero-Edit Environment Switching:** `ConfigReader` loads defaults from `config.properties` and accepts Maven `-D` CLI overrides (`baseUrl`, `environment`, `timeout`, `maxResponseTime`) for multi-environment CI execution without modifying tracked files.
